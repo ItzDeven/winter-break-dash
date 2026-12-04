@@ -172,7 +172,7 @@ function animateSnow() {
     requestAnimationFrame(animateSnow);
 }
 
-function toggleSnow() {
+window.toggleSnow = function() {
     state.snowEnabled = !state.snowEnabled;
     localStorage.setItem('winter_snow', state.snowEnabled);
     if (state.snowEnabled) {
@@ -181,7 +181,7 @@ function toggleSnow() {
     } else {
         stopSnow();
     }
-}
+};
 
 function stopSnow() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
