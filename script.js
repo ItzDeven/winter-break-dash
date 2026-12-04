@@ -30,21 +30,19 @@ function updateCountdown() {
     const diff = TARGET_DATE - now;
 
     if (diff <= 0) {
-        document.getElementById('countdown').innerHTML = "<h1>Break has started!</h1>";
+        document.getElementById('countdown').innerHTML = "<h1 style='grid-column: span 4;'>Break has started!</h1>";
         return;
     }
 
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60 * 1000)); // Wait, math error here? Let's fix in next step or just use standard logic
-    // Correcting:
-    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60 * 1000));
-    const m = Math.floor((diff % (1000 * 60 * 60 * 1000)) / (1000 * 60 * 1000));
-    const s = Math.floor((diff % (1000 * 60 * 1000)) / 1000);
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
 
     document.getElementById('days').innerText = String(days).padStart(2, '0');
-    document.getElementById('hours').innerText = String(h).padStart(2, '0');
-    document.getElementById('minutes').innerText = String(m).padStart(2, '0');
-    document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+    document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+    document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
 }
 
 // School Days Calculation (Excluding Weekends)
@@ -160,7 +158,7 @@ function animateSnow() {
     particles.forEach(p => {
         ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
 
         p.y += p.v;
