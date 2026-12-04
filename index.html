@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter Break Countdown</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1>Winter Break</h1>
+            <p style="color: var(--muted);">Counting down to December 19, 2026</p>
+        </header>
+
+        <section class="glass-card">
+            <div class="countdown-grid" id="countdown">
+                <div class="flip-unit"><span class="flip-value" id="days">00</span><span class="flip-label">Days</span></div>
+                <div class="flip-unit"><span class="flip-value" id="hours">00</span><span class="flip-label">Hours</span></div>
+                <div class="flip-unit"><span class="flip-value" id="minutes">00</span><span class="flip-label">Mins</span></div>
+                <div class="flip-unit"><span class="flip-value" id="seconds">00</span><span class="flip-label">Secs</span></div>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <section class="glass-card">
+                <h2 class="section-title">Finals Sprint <span id="finals-progress-text" style="font-size: 0.8rem; color: var(--accent);">0%</span></h2>
+                <div class="progress-container"><div class="progress-bar" id="finals-progress-bar"></div></div>
+                <div id="finals-checklist" style="margin-top: 1.5rem;"></div>
+                <div class="input-group" style="margin-top: 1.5rem;">
+                    <input type="text" id="finals-input" placeholder="Add new task...">
+                    <button class="add-btn" onclick="addItem('finals')">+</button>
+                </div>
+            </section>
+
+            <section class="glass-card">
+                <h2 class="section-title">Bucket List & Build Queue</h2>
+                <div id="bucket-list" style="max-height: 300px; overflow-y: auto;"></div>
+                <div class="input-group" style="margin-top: 1.5rem;">
+                    <input type="text" id="bucket-input" placeholder="Add new item...">
+                    <button class="add-btn" onclick="addItem('bucket')">+</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="glass-card">
+            <h2 class="section-title">School Days Remaining</h2>
+            <div id="school-days-display" style="font-size: 3rem; font-weight: 700; text-align: center;">--</div>
+            <p style="text-align: center; color: var(--muted); font-size: 0.85rem;">Excluding weekends</p>
+        </section>
+    </div>
+
+    <button class="snow-toggle" onclick="toggleSnow()">Toggle Snow</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
